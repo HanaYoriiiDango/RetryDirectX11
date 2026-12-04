@@ -40,9 +40,7 @@ float4 PS(VS_OUTPUT input) : SV_Target
 {
     float2 st = input.uv;
 
-    float t = time.x * 0.1; 
+    float t1 = time.x * 0.01; 
 
-    float3 color = float3(st.x, st.y, abs(sin(t)));
-
-    return float4(color, 1.0);
+    return float4(abs(sin(t1)), abs(sqrt(t1)), abs(sin(t1)), 1.0);
 }
