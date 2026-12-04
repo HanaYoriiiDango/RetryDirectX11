@@ -38,7 +38,11 @@ struct VS_OUTPUT
 
 float4 PS(VS_OUTPUT input) : SV_Target
 {
-   
+    float2 st = input.uv;
 
-    return float4(0.1f, 0.4f, 0.1f, 1.0f);
+    float t = time.x * 0.1; 
+
+    float3 color = float3(st.x, st.y, abs(sin(t)));
+
+    return float4(color, 1.0);
 }
