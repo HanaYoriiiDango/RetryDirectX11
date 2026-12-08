@@ -464,9 +464,6 @@ namespace Shaders {
 		CreateVS(0, nameToPatchLPCWSTR("VS_plane.hlsl"));
 		CreatePS(0, nameToPatchLPCWSTR("PS_plane.hlsl"));
 
-		CreateVS(1, nameToPatchLPCWSTR("VS_pl.hlsl"));
-		CreatePS(1, nameToPatchLPCWSTR("PS_pl.hlsl"));
-
 	}
 
 	void vShader(unsigned int n)
@@ -921,7 +918,7 @@ namespace Camera
 
 	void Camera()
 	{
-		float t = timer::frameBeginTime*0.001;
+		float t = timer::frameBeginTime*0.0001;
 		float angle = 90;
 		float a = 3.5;
 
@@ -970,19 +967,5 @@ void mainLoop()
 
 	ConstBuf::drawerV[0] = np;
 	Draw::NullDrawer(np * np, 1);
-	
-	// sphere
-
-
-
-	ConstBuf::drawerMat.model = XMMatrixIdentity();
-	ConstBuf::UpdateDrawerMat();
-	Shaders::vShader(1);
-	Shaders::pShader(1);
-
-	int ns = 64;
-
-	ConstBuf::drawerV[0] = ns;
-	Draw::NullDrawer(ns * ns, 1);
 	Draw::Present();
 }

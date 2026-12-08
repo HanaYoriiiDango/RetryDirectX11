@@ -130,8 +130,6 @@
     <ClInclude Include="dx11.h" />
     <ClInclude Include="dx11minimal.h" />
     <ClInclude Include="framework.h" />
-    <ClInclude Include="PS_pl.hlsl" />
-    <ClInclude Include="VS_pl.hlsl" />
     <None Include="PS_plane.hlsl" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />

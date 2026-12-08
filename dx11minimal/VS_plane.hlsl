@@ -40,25 +40,24 @@ struct VS_OUTPUT
 
 VS_OUTPUT VS(uint vID : SV_VertexID)
 {
-    VS_OUTPUT output = (VS_OUTPUT)0;
+	VS_OUTPUT output = (VS_OUTPUT) 0;
+    
+	uint n = drawConst[0];
+	uint instanceID = vID / 6;
 
-    uint n = drawConst[0];
-    uint instanceID = vID / 6;
+	float row = instanceID % n;
+	float col = instanceID / n;
 
-    float row = instanceID % n;
-    float col = instanceID / n;
+	float2 quad[6] = { -1, -1, 1, -1, -1, 1, 1, -1, 1, 1, -1, 1 };
+	float2 p = quad[vID % 6];
 
-    float2 quad[6] = { -1, -1, 1, -1, -1, 1, 1, -1, 1, 1, -1, 1 };
-    float2 p = quad[vID % 6];
+	float4 pos = float4(p, 0, 16);
+	pos.y += col * 2;
+	pos.x += row * 2;
+	pos.xy -= (float) n - 1;
 
-    float4 pos = float4(p.x, -16.0, p.y, 8.0);
-    pos.x += row * 2;
-    pos.z += col * 2;
-    pos.x -= (float)n - 1;
-    pos.z -= (float)n - 1;
+	output.pos = mul(pos, mul(view[0], proj[0]));
+	output.uv = float2(1, -1) * p / 2. + .5;
 
-    output.pos = mul(pos, mul(view[0], proj[0]));
-    output.uv = float2(1, -1) * p / 2. + .5;
-
-    return output;
+	return output;
 }
