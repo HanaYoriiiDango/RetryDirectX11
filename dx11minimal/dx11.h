@@ -461,8 +461,8 @@ namespace Shaders {
 
 	void Init()
 	{
-		CreateVS(0, nameToPatchLPCWSTR("VS_plane.h"));
-		CreatePS(0, nameToPatchLPCWSTR("PS_plane.h"));
+		CreateVS(0, nameToPatchLPCWSTR("VS_plane.hlsl"));
+		CreatePS(0, nameToPatchLPCWSTR("PS_plane.hlsl"));
 
 		CreateVS(1, nameToPatchLPCWSTR("VS_pl.hlsl"));
 		CreatePS(1, nameToPatchLPCWSTR("PS_pl.hlsl"));

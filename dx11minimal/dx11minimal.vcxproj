@@ -132,10 +132,10 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="PS_pl.hlsl" />
     <ClInclude Include="VS_pl.hlsl" />
-    <None Include="PS_plane.h" />
+    <None Include="PS_plane.hlsl" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
-    <None Include="VS_plane.h" />
+    <None Include="VS_plane.hlsl" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dx11minimal.cpp" />
